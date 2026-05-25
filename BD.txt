@@ -1,0 +1,75 @@
+create table roles (
+id serial primary key,
+name varchar not null
+);
+
+create table suppliers (
+id serial primary key,
+name varchar not null
+);
+
+create table producers (
+id serial primary key,
+name varchar not null
+);
+
+create table categories (
+id serial primary key,
+name varchar not null
+);
+
+create table addresses (
+id serial primary key,
+name varchar not null
+);
+
+create table statuses (
+id serial primary key,
+name varchar not null
+);
+
+create table users (
+	id serial primary key,
+	role int not null references roles(id) on delete cascade on update cascade,
+	surname varchar not null,
+	name varchar not null,
+	patronymic varchar not null,
+	login varchar not null unique,
+	password varchar not null
+);
+
+create table products (
+	id serial primary key,
+	article varchar default '-',
+	name varchar not null,
+	unit varchar not null default 'шт.',
+	price decimal not null,
+	supplier int not null references suppliers(id) on delete cascade on update cascade,
+	producer int not null references producers(id) on delete cascade on update cascade,
+	category int not null references categories(id) on delete cascade on update cascade,
+	discount int not null default 0,
+	in_stock int not null default 0,
+	description text not null default '-',
+	photo_name varchar(255) not null default 'picture.png'
+);
+
+create table orders (
+	id serial primary key,
+	article varchar default '-',
+	order_date date not null,
+	delivery_date date not null,
+	address int not null references addresses(id) on delete cascade on update cascade,
+	"user" int references users(id) on delete cascade on update cascade,
+	recieve_code varchar(3) default '---',
+	status int not null references statuses(id) on delete cascade on update cascade
+);
+
+create table products_in_orders (
+	id serial primary key,
+	"order" int not null references orders(id) on delete cascade on update cascade,
+	product int not null references products(id) on update cascade,
+	count int not null
+);
+
+
+
